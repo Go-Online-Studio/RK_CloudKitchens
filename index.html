@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="RK Cloud Kitchens - Premium Food Delivery in Vadodara. Chinese, North Indian, Biryani & Thalis.">
+    <title>RK Cloud Kitchens | Modern Dining Experience</title>
+    <link rel="icon" href="images/Fevicon.webp" type="image/webp" fetchpriority="low">
+    <link rel="preload"  as="image"  href="images/BrandLogo.webp"  fetchpriority="high">
+    <link rel="preload"  as="image"  href="https://images.unsplash.com/photo-1668236534990-73c4ed23043c?q=80&w=2070&auto=format&fit=crop"  fetchpriority="high">
+    <link rel="preload"  as="image"  href="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=2070&auto=format&fit=crop"  fetchpriority="high">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="preload"
+      as="style"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      onload="this.onload=null;this.rel='stylesheet'">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css"/>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+            :root {
+        /* Theme Colors based on RK Logo (Black/Green/White) */
+        --primary: #8DC63F;       /* Fresh Leaf Green from Logo */
+        --primary-dark: #6fa02c;
+        --dark: #0f0f0f;          /* Deep Black Background */
+        --dark-card: #1a1a1a;     /* Slightly lighter for cards */
+        --darker: #050505;        /* Ultra dark for contrast sections */
+        --light: #f8f9fa;
+        --gold: #D4AF37;          /* Luxury Accent */
+        --nav-height: 104.3px;
+    }
+
+    body {
+        font-family: 'Jost', sans-serif;
+        background-color: var(--dark);
+        color: #ddd;
+        padding-top: var(--nav-height);
+        overflow-x: hidden;
+    }
+
+    /* --- Typography --- */
+    h1, h2, h3, h4, h5, h6, .display-4, .display-5 {
+        font-family: 'Playfair Display', serif; /* Luxury Font */
+        color: #fff;
+    }
+
+    .section-title {
+        font-size: clamp(1.8rem, 3.6vw, 3rem);
+        font-weight: 700;
+        margin-bottom: 1.8rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    .menu-img-wrap,.menu-img-wrap a{
+        cursor: zoom-in !important;
+    }
+    
+    .section-title::after {
+        position: absolute;
+        content: '';
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: var(--primary);
+        margin-top: 15px;
+        bottom: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    #reviews .section-title::after,#contact .section-title::after{
+        left: 0%;
+        transform: unset;
+    }
+
+    .text-primary-custom { color: var(--primary) !important; }
+    .letter-spacing-2 { letter-spacing: 2px; }
+    .bg-darker { background-color: var(--darker) !important; }
+
+       /* --- Navigation --- */
+    .navbar {
+        height: var(--nav-height);
+        background: rgba(15, 15, 15, 0.95);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        transition: all 0.3s ease;
+    }
+    img{
+        width: 100%;
+    }
+    .navbar-brand {
+        width: 84px;
+        padding: 0;
+    }
+    .nav-link {
+        color: rgba(255,255,255,0.8) !important;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1.5px;
+        padding: 0.5rem 1rem !important;
+        transition: color 0.3s;
+    }
+    .nav-link:hover {
+        color: var(--primary) !important;
+    }
+    .btn-order {
+        background: var(--primary);
+        color: var(--dark);
+        border-radius: 0;
+        padding: 10px 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid var(--primary);
+        transition: all 0.3s;
+    }
+    .btn-order:hover {
+        background: var(--dark-card);
+        color: var(--primary);
+        border: 1px solid var(--primary-dark);
+    }
+    .btn-check:checked+.btn.btn-order, .btn.btn-order.active, .btn.btn-order.show, .btn.btn-order:first-child:active, :not(.btn-check)+.btn.btn-order:active{
+        background: var(--dark-card);
+        color: var(--primary);
+        border: 1px solid var(--primary-dark);
+    }
+    .btn-check:checked+.btn.btn-whatsapp, .btn.btn-whatsapp.active, .btn.btn-whatsapp.show, .btn.btn-whatsapp:first-child:active, :not(.btn-check)+.btn.btn-whatsapp:active{
+        background: #1ebc57;
+        color: white;
+    }
+    .btn{
+        transition: scale 0.158s ease-in-out,background-color 0.3s ease-in-out, border-color 0.3s ease-in-out,color 0.3s ease-in-out;
+    }
+
+    .btn-check:checked+.btn, .btn.active, .btn.show, .btn:first-child:active, :not(.btn-check)+.btn:active{
+        scale: 0.985;
+    }
+
+    .absCard{
+        position: absolute;
+        bottom: 0;
+        left: 0%;
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+
+    /* --- Hero Section --- */
+/* --- Hero Section (Responsive Update) --- */
+#hero {
+    padding: 0;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #000; /* Fallback color */
+}
+
+/* Swiper Container: Height is now 'auto' to allow content to push it open */
+.hero-swiper {
+    width: 100%;
+    height: auto; 
+}
+
+.hero-slide {
+    min-height: calc(100vh - var(--nav-height)); /* Ensures full screen on desktop */
+    height: auto;                    /* Allows growth on mobile */
+    
+    display: flex;
+    align-items: center;             /* Vertically center content */
+    position: relative;
+    
+    background-size: cover;
+    background-position: center;
+    
+    padding: 100px 0; /* CRITICAL: Prevents text cut-off on small screens */
+}
+
+.hero-overlay {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.596), rgba(0, 0, 0, 0.74));
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative; 
+    z-index: 2; 
+    width: 100%;
+    text-align: center;
+}
+
+/* Fluid Typography for Hero Title */
+.hero-big-text {
+    font-size: clamp(2rem, 5vw, 5rem); /* Scales smoothly between mobile and desktop */
+    line-height: 1.1;
+    margin-bottom: 25px;
+    text-transform: capitalize;
+    font-weight: 700;
+}
+
+section{
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+.text-white-50 { color: rgba(255, 255, 255, 0.75) !important; }
+    /* --- Features & Cards --- */
+    .feature-box {
+        background: var(--dark-card);
+        border: 1px solid rgba(255,255,255,0.05);
+        padding: 40px;
+        transition: transform 0.3s;
+        height: 100%;
+    }
+    .feature-box:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+    }
+
+
+    /* --- FAQ / Accordion Overrides --- */
+    .accordion-button {
+        color: #fff;
+        background-color: transparent;
+        box-shadow: none;
+    }
+    .accordion-button:not(.collapsed) {
+        color: var(--primary);
+        background-color: transparent;
+        box-shadow: none;
+    }
+    .accordion-button::after {
+        filter: invert(1); /* Makes the arrow white */
+    }
+    .accordion-button:not(.collapsed)::after {
+        filter: invert(1) sepia(100%) saturate(400%) hue-rotate(50deg); /* Makes arrow green */
+    }
+
+
+    /* --- Misc Utilities --- */
+    .contact-icon-box {
+        width: 50px; height: 50px;
+        background: rgba(141, 198, 63, 0.1);
+        color: var(--primary);
+        display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; margin-right: 20px; font-size: 1.5rem;
+    }
+
+    .swiper-pagination-bullet {
+        background: var(--swiper-pagination-bullet-inactive-color, var(--primary));
+        opacity: var(--swiper-pagination-bullet-inactive-opacity, .4);
+    }
+
+    .swiper-pagination-bullet-active{
+        opacity: 1;
+        background: var(--primary);
+        width: 20px;
+        border-radius: 10px;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary);
+    }
+
+    .sectionPadding{
+        padding: 100px 0;
+    }
+
+    /* --- Menu Grid --- */
+    .menu-item-card {
+        background: var(--dark-card);
+        border-radius: 8px;
+        overflow: hidden;
+            transition: all 0.3s;
+        }
+        .menu-item-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .menu-img-wrap {
+            height: 250px;
+            overflow: hidden;
+        }
+        .menu-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .menu-item-card:hover .menu-img-wrap img {
+            transform: scale(1.1);
+        }
+        .menu-badge {
+            background: var(--primary);
+            color: var(--dark);
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+
+        /* --- Contact Form --- */
+        .contact-wrap {
+            background: var(--dark-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 50px;
+        }
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .form-control:focus, .form-select:focus {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: none;
+        }
+        .form-label {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #888;
+        }
+
+        /* Contact Info */
+        .contact-detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        .contact-icon-box {
+            width: 50px;
+            height: 50px;
+            background: rgba(141, 198, 63, 0.1); /* Low opacity primary */
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 20px;
+            font-size: 1.5rem;
+        }
+
+footer { background: #000; border-top: 1px solid rgba(255,255,255,0.05); }
+    .btn-whatsapp {
+        background: #25D366; color: white; border: none; transition: background 0.3s;
+    }
+    .btn-whatsapp:hover { background: #1ebc57; color: white; }
+    .z-index-2 { z-index: 2; }
+
+    
+
+ 
+    @media (max-width: 991.98px) { 
+       
+    }
+    @media (max-width: 767.98px) {
+      .sectionPadding{
+        padding: 50px 0;
+    }
+
+    .contact-wrap {
+        padding: 16px;
+    }
+    }
+    @media (max-width: 564.98px) {
+     .absCard{
+        position: absolute;
+        bottom: 0;
+        left: 0%;
+        transform: translateX(-44%);
+        z-index: 1;
+        font-size: 12px;
+    }
+    .absCard .display-4{
+        font-size: 20px !important;
+    }
+    }
+
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbarContent" data-bs-offset="100">
+
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img loading="eager" src="images/BrandLogo.webp" alt="RK Cloud Kitchens">
+            </a>
+            
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="offcanvas offcanvas-end bg-dark" tabindex="-1" id="offcanvasNavbar">
+                <div class="offcanvas-header border-bottom border-secondary">
+                    <h5 class="offcanvas-title text-white">Menu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav ms-auto align-items-lg-center" id="navbarContent">
+                        <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about-story">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+                        <li class="nav-item ms-lg-3">
+                            <a href="#contact" class="btn btn-order">Order Now</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+    <div class="swiper hero-swiper">
+        <div class="swiper-wrapper">
+            
+            <div class="swiper-slide hero-slide" style="background-image: url('https://images.unsplash.com/photo-1668236534990-73c4ed23043c?q=80&w=2070&auto=format&fit=crop');">
+                <div class="hero-overlay"></div>
+                <div class="container hero-content">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-10" data-aos="fade-up">
+                            
+                            <h5 class="text-primary-custom text-uppercase letter-spacing-2 mb-3">Authentic Flavors, Modern Convenience</h5>
+                            
+                            <h1 class="hero-big-text">We Serve The Best <br><span class="text-primary-custom">Hygienic Food</span></h1>
+                            
+                            <p class="lead text-white-50 mb-5 fs-4">From Spicy Chinese to Rich North Indian Thalis. <br class="d-none d-md-block"> Delivered Hot to Your Doorstep in Vadodara.</p>
+                            
+                            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                                <a href="#menu" class="btn btn-outline-light btn-lg rounded-0 ">View Menu</a>
+                                <a href="#contact" class="btn btn-order btn-lg ">Order Online</a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide hero-slide" style="background-image: url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=2070&auto=format&fit=crop');">
+                <div class="hero-overlay"></div>
+                <div class="container hero-content">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-10">
+                            
+                            <h5 class="text-primary-custom text-uppercase letter-spacing-2 mb-3">24/7 Service Available</h5>
+                            
+                            <h1 class="hero-big-text">Craving Late Night <br><span class="text-primary-custom">Biryani?</span></h1>
+                            
+                            <p class="lead text-white-50 mb-5 fs-4">Cloud Kitchen Specializing in Take Away & Parcel Services.</p>
+                            
+                            <a href="#contact" class="btn btn-order btn-lg ">Order Now</a>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+
+
+    <section id="about-story" class="sectionPadding position-relative overflow-hidden">
+    <div style="position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(141,198,63,0.1) 0%, rgba(0,0,0,0) 70%); border-radius: 50%;"></div>
+
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="position-relative">
+                    <div class="rounded-0 border border-secondary p-2">
+                        <img loading="lazy" src="https://img.freepik.com/free-photo/male-chef-kitchen-cooking_23-2148934673.jpg?t=st=1769576246~exp=1769579846~hmac=6068b67cb17cf87e320c13368134a4a2b5e415845a608a2aba8211db12c77019&w=800" class="img-fluid" alt="Cloud Kitchen Hygiene">
+                    </div>
+                    <div class="bg-dark border border-success p-3 mb-4 ms-5 shadow-lg absCard" style="max-width: 200px;">
+                        <h2 class="text-primary-custom fw-bold display-4 mb-0">100%</h2>
+                        <small class="text-white text-uppercase letter-spacing-2">Pure Veg &<br>Hygienic</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left">
+                <h5 class="text-primary-custom text-uppercase letter-spacing-2">Who We Are</h5>
+                <h2 class="display-5 mb-4 text-white" style="font-family: 'Playfair Display', serif;">Redefining Dining with <br><span class="fst-italic text-secondary">Cloud Technology</span></h2>
+                
+                <p class="text-white-50 lead">
+                    RK Cloud Kitchens isn't just a restaurant; it's a culinary hub designed for speed, hygiene, and authentic taste.
+                </p>
+                <p class="text-white-50 mb-4">
+                    Located in the heart of Vadodara (Warasiya), we specialize in delivering restaurant-quality <strong>North Indian, Chinese, and Sindhi delicacies</strong> directly to your doorstep. By eliminating the dine-in overhead, we focus 100% of our effort on ingredient quality and packaging.
+                </p>
+
+                <ul class="list-unstyled text-white mb-4">
+                    <li class="mb-2 d-flex align-items-center"><span class="iconify text-primary-custom me-2" data-icon="mdi:check-circle"></span> Premium Ingredients & Fresh Veggies</li>
+                    <li class="mb-2 d-flex align-items-center"><span class="iconify text-primary-custom me-2" data-icon="mdi:check-circle"></span> Specialized Chefs for Chinese & Indian</li>
+                    <li class="mb-2 d-flex align-items-center"><span class="iconify text-primary-custom me-2" data-icon="mdi:check-circle"></span> Eco-Friendly Spill-Proof Packaging</li>
+                </ul>
+
+                <div class="d-flex align-items-center mt-4 pt-4 border-top border-secondary">
+                    <div class="me-3">
+                        <img loading="lazy" src="images/Fevicon.webp" class="rounded-circle border border-success" style="width: 60px; height: 60px; object-fit: cover;" alt="Logo">
+                    </div>
+                    <div>
+                        <h6 class="text-white mb-0 text-uppercase">RK Cloud Kitchens</h6>
+                        <small class="text-primary-custom">Premium Food Delivery</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="process" class="sectionPadding bg-darker" style="background: #0a0a0a;">
+    <div class="container ">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h5 class="text-primary-custom text-uppercase">The Process</h5>
+            <h2 class="text-white section-title">From Our Pan to Your Plate</h2>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                <div class="p-4 h-100 position-relative">
+                    <div class="rounded-circle border border-secondary d-inline-flex align-items-center justify-content-center mb-4 position-relative" style="width: 100px; height: 100px;">
+                        <span class="iconify text-white" data-icon="mdi:gesture-tap-button" style="font-size: 3rem;"></span>
+                        <div class="bg-success rounded-circle position-absolute top-0 end-0 d-flex align-items-center justify-content-center text-dark fw-bold" style="width: 30px; height: 30px;">1</div>
+                    </div>
+                    <h3 class="text-white h4">You Order</h3>
+                    <p class="text-white-50 mb-0">Choose from our wide range of Chinese, Punjabi, or Biryani dishes via WhatsApp or Call.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+                <div class="p-4 h-100 position-relative">
+                    <div class="rounded-circle border border-secondary d-inline-flex align-items-center justify-content-center mb-4 position-relative" style="width: 100px; height: 100px;">
+                        <span class="iconify text-white" data-icon="mdi:chef-hat" style="font-size: 3rem;"></span>
+                        <div class="bg-success rounded-circle position-absolute top-0 end-0 d-flex align-items-center justify-content-center text-dark fw-bold" style="width: 30px; height: 30px;">2</div>
+                    </div>
+                    <h3 class="text-white h4">We Cook Fresh</h3>
+                    <p class="text-white-50 mb-0">Our chefs prepare your meal instantly using fresh spices and high-heat woks. No stale food.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="p-4 h-100 position-relative">
+                    <div class="rounded-circle border border-secondary d-inline-flex align-items-center justify-content-center mb-4 position-relative" style="width: 100px; height: 100px;">
+                        <span class="iconify text-white" data-icon="mdi:moped-electric" style="font-size: 3rem;"></span>
+                        <div class="bg-success rounded-circle position-absolute top-0 end-0 d-flex align-items-center justify-content-center text-dark fw-bold" style="width: 30px; height: 30px;">3</div>
+                    </div>
+                    <h3 class="text-white h4">Fast Delivery</h3>
+                    <p class="text-white-50 mb-0">Your food is packed in spill-proof containers and delivered hot within 45 mins.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <section id="menu" class="sectionPadding bg-black">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h5 class="text-primary-custom text-uppercase">Our Specialties</h5>
+            <h2 class="section-title">Explore The Menu</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="menu-item-card position-relative">
+                    <div class="menu-badge">Bestseller</div>
+                    <div class="menu-img-wrap">
+                        <a href="https://img.freepik.com/free-photo/view-bowl-with-pakistani-food_23-2148825092.jpg?t=st=1769580753~exp=1769584353~hmac=df6830866944477ca1827b10f9e76c88faf3b91fcc556862318b090f527d8c8b&w=1400" data-fancybox="menu-gallery" data-caption="Chhole Bhature">
+                            <img loading="lazy" src="https://img.freepik.com/free-photo/view-bowl-with-pakistani-food_23-2148825092.jpg?t=st=1769580753~exp=1769584353~hmac=df6830866944477ca1827b10f9e76c88faf3b91fcc556862318b090f527d8c8b&w=800" alt="Chhole Bhature">
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="mb-2">Chhole Bhature</h4>
+                        <p class="text-white-50 small mb-3">Authentic spicy chickpea curry served with fluffy fried bread.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary-custom fw-bold fs-5">₹150</span>
+                            <a href="#" class="btn btn-sm btn-outline-light rounded-0 btn-quick-order" data-item="Chhole Bhature">Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="menu-item-card">
+                    <div class="menu-img-wrap">
+                        <a href="https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=1887&auto=format&fit=crop" data-fancybox="menu-gallery" data-caption="Punjabi Thali">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=1887&auto=format&fit=crop" alt="Punjabi Thali">
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="mb-2">Punjabi Thali</h4>
+                        <p class="text-white-50 small mb-3">Complete meal with Paneer veg, Dal, Rice, Roti & Sweet.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary-custom fw-bold fs-5">₹220</span>
+                            <a href="#" class="btn btn-sm btn-outline-light rounded-0 btn-quick-order" data-item="Punjabi Thali">Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="menu-item-card">
+                    <div class="menu-img-wrap">
+                        <a href="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=1892&auto=format&fit=crop" data-fancybox="menu-gallery" data-caption="Chinese Combo">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=1892&auto=format&fit=crop" alt="Chinese">
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="mb-2">Chinese Combo</h4>
+                        <p class="text-white-50 small mb-3">Manchurian Dry/Gravy, Hakka Noodles, Fried Rice.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary-custom fw-bold fs-5">₹180</span>
+                            <a href="#" class="btn btn-sm btn-outline-light rounded-0 btn-quick-order" data-item="Chinese Combo">Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                <div class="menu-item-card">
+                    <div class="menu-img-wrap">
+                        <a href="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1964&auto=format&fit=crop" data-fancybox="menu-gallery" data-caption="Veg Biryani">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=1964&auto=format&fit=crop" alt="Biryani">
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="mb-2">Veg Handi Biryani</h4>
+                        <p class="text-white-50 small mb-3">Aromatic basmati rice cooked with fresh veggies and spices.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary-custom fw-bold fs-5">₹160</span>
+                            <a href="#" class="btn btn-sm btn-outline-light rounded-0 btn-quick-order" data-item="Veg Handi Biryani">Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="menu-item-card">
+                    <div class="menu-img-wrap">
+                        <a href="images/DalPakwanMain.webp" data-fancybox="menu-gallery" data-caption="Dal Pakwan">
+                            <img loading="lazy" src="images/DalPakwanThumb.webp" alt="Dal Pakwan">
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="mb-2">Dal Pakwan</h4>
+                        <p class="text-white-50 small mb-3">Traditional Sindhi breakfast delicacy. Crispy and spicy.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary-custom fw-bold fs-5">₹120</span>
+                            <a href="#" class="btn btn-sm btn-outline-light rounded-0 btn-quick-order" data-item="Dal Pakwan">Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                <div class="menu-item-card">
+                    <div class="menu-img-wrap">
+                        <a href="https://images.unsplash.com/photo-1756652242630-5a90c89a99cd?q=80&w=1887&auto=format&fit=crop" data-fancybox="menu-gallery" data-caption="Maggi & Snacks">
+                            <img loading="lazy" src="https://images.unsplash.com/photo-1756652242630-5a90c89a99cd?q=80&w=1887&auto=format&fit=crop" alt="Snacks">
+                        </a>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="mb-2">Cheese Balls</h4>
+                        <p class="text-white-50 small mb-3">Crispy golden cheese balls, crunchy outside & gooey inside.</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-primary-custom fw-bold fs-5">₹80</span>
+                            <a href="#" class="btn btn-sm btn-outline-light rounded-0 btn-quick-order" data-item="Quick Bites">Order</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section class="sectionPadding position-relative d-flex align-items-center" style="min-height: 400px; background: url('https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070&auto=format&fit=crop') no-repeat center center fixed; background-size: cover;">
+    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark" style="opacity: 0.8;"></div>
+    
+    <div class="container position-relative z-index-2 text-center" data-aos="zoom-in">
+        <h5 class="text-primary-custom text-uppercase letter-spacing-2 mb-3">Planning a Party?</h5>
+        <h2 class="text-white display-4 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Bulk Orders & Corporate Catering</h2>
+        <p class="text-white lead mb-5 mx-auto" style="max-width: 700px;">
+            Get the best deals on Bulk Biryani, Party Packs, and Corporate Lunch boxes. <br>Customizable menus available for 10 to 100 people.
+        </p>
+        <a href="#contact" class="btn btn-order btn-lg ">Request a Quote</a>
+    </div>
+</section>
+
+<section id="faq" class="sectionPadding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center mb-5">
+                    <h5 class="text-primary-custom text-uppercase">Common Questions</h5>
+                    <h2 class="text-white section-title">Frequently Asked Questions</h2>
+                </div>
+
+                <div class="accordion accordion-flush" id="faqAccordion">
+                    
+                    <div class="accordion-item bg-transparent border-bottom border-secondary">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent text-white shadow-none fs-5 py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                Is the food 100% Vegetarian?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-white-50 pb-4">
+                                Yes! Our entire kitchen is strictly vegetarian. We serve Pure Veg Paneer dishes, Veg Biryani, and Chinese items.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-transparent border-bottom border-secondary">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent text-white shadow-none fs-5 py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Do you deliver late at night?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-white-50 pb-4">
+                                Absolutely. We are open 24 Hours to serve your midnight cravings, whether it's Maggi, Biryani, or Snacks.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-transparent border-bottom border-secondary">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent text-white shadow-none fs-5 py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Is there a minimum order value?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-white-50 pb-4">
+                                No strict minimum order for takeaway. For free home delivery within 3KM, we generally require a minimum order of ₹300. Please contact us for details on your specific location.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-transparent border-bottom border-secondary">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed bg-transparent text-white shadow-none fs-5 py-4" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                Do you offer Monthly Tiffin Services?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-white-50 pb-4">
+                                Yes, we provide Pack Lunch and Thali services for offices and students. Contact us on WhatsApp for monthly subscription rates.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="reviews" class="sectionPadding">
+        <div class="container ">
+            <div class="row align-items-center">
+                <div class="col-lg-4" data-aos="fade-right">
+                    <h5 class="text-primary-custom">Testimonials</h5>
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="text-white-50">Rated 3.8/5 on Google with 31+ reviews. We value your feedback.</p>
+                </div>
+                <div class="col-lg-8" data-aos="fade-left">
+                    <div class="swiper testimonial-swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="bg-dark p-4 border border-secondary rounded">
+                                    <div class="text-primary-custom mb-3">★★★★★</div>
+                                    <p class="text-light fst-italic">"Best Chole Bhature in Warasiya! The packaging was great and food was still hot."</p>
+                                    <h6 class="mt-3 mb-0">- Rahul P.</h6>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="bg-dark p-4 border border-secondary rounded">
+                                    <div class="text-primary-custom mb-3">★★★★☆</div>
+                                    <p class="text-light fst-italic">"Late night saviors. Ordered Biryani at 1 AM and it was delicious."</p>
+                                    <h6 class="mt-3 mb-0">- Amit S.</h6>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="bg-dark p-4 border border-secondary rounded">
+                                    <div class="text-primary-custom mb-3">★★★★★</div>
+                                    <p class="text-light fst-italic">"Authentic Punjabi taste. The Dal Pakwan is a must try."</p>
+                                    <h6 class="mt-3 mb-0">- Priya K.</h6>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination mt-4 position-relative"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="sectionPadding" style="background: linear-gradient(to right, #111, #0a0a0a);">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <h5 class="text-primary-custom">Get In Touch</h5>
+                    <h2 class="mb-5 section-title">Contact & Location</h2>
+
+                    <div class="contact-detail-item">
+                        <div class="contact-icon-box col-auto">
+                            <span class="iconify" data-icon="carbon:phone-filled"></span>
+                        </div>
+                        <div>
+                            <h5 class="mb-1 text-white">Phone</h5>
+                            <a href="tel:+918160318068" class="text-white-50 text-decoration-none fs-5">+91 81603 18068</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <div class="contact-icon-box col-auto">
+                            <span class="iconify" data-icon="carbon:email"></span>
+                        </div>
+                        <div>
+                            <h5 class="mb-1 text-white">Email</h5>
+                            <a href="mailto:rkcloudkitchens4622@gmail.com" class="text-white-50 text-decoration-none">rkcloudkitchens4622@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <div class="contact-icon-box col-auto">
+                            <span class="iconify" data-icon="carbon:location-filled"></span>
+                        </div>
+                        <div>
+                            <h5 class="mb-1 text-white">Address</h5>
+                            <p class="text-white-50 mb-0">1-2nd Floor, BH KT Cycle, Plot 109, Bank Rd, nr. JK Corner Sindh, Warasiya, Vadodara, Gujarat 390006</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 d-flex gap-3">
+                        <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:45px; height:45px;"><span class="iconify" data-icon="mdi:instagram"></span></a>
+                        <a href="#" class="btn btn-outline-light rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:45px; height:45px;"><span class="iconify" data-icon="mdi:facebook"></span></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="contact-wrap rounded-4 shadow-lg">
+                        <h3 class="mb-4">Order via WhatsApp</h3>
+                        <p class="text-white-50 mb-4">Fill out the form below and we will prepare your order details directly on WhatsApp.</p>
+                        
+                        <form id="whatsappForm" class="needs-validation" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Your Name</label>
+                                    <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" placeholder="9876543210" pattern="[0-9]{10}" required>
+                                    <div class="invalid-feedback">Please enter a valid 10-digit number.</div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="serviceType" class="form-label">Service Type</label>
+                                    <select class="form-select" id="serviceType" required>
+                                        <option value="" selected disabled>Select Service...</option>
+                                        <option value="Home Delivery">Home Delivery</option>
+                                        <option value="Take Away">Take Away / Pickup</option>
+                                        <option value="Parcel">Parcel</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="orderItems" class="form-label">Order Details / Items</label>
+                                    <textarea class="form-control" id="orderItems" rows="3" placeholder="Ex: 1 Chole Bhature, 1 Veg Manchurian..." required></textarea>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-whatsapp w-100 py-3 fw-bold rounded">
+                                        <span class="iconify me-2" data-icon="logos:whatsapp-icon" style="font-size: 1.2rem;"></span>
+                                        Send Order to Kitchen
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="text-white-50 mb-0">&copy; <span id="year"></span> RK Cloud Kitchens. All Rights Reserved.</p>
+            <small class="text-secondary">Designed by Shriii Tracking Solution.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+
+    <script>
+        // 1. Initialize AOS (Animations)
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // 2. Fancybox
+        Fancybox.bind("[data-fancybox]", {});
+
+        // 3. Hero Swiper
+        new Swiper(".hero-swiper", {
+            loop: true,
+            effect: "fade",
+            autoplay: { delay: 4000, disableOnInteraction: false },
+            pagination: { el: ".swiper-pagination", clickable: true },
+        });
+
+        // 4. Testimonial Swiper
+        new Swiper(".testimonial-swiper", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            pagination: { el: ".swiper-pagination", clickable: true },
+            breakpoints: {
+                768: { slidesPerView: 2 }
+            }
+        });
+
+        // 5. Navbar Logic
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-sm');
+                navbar.style.background = "rgba(15, 15, 15, 0.98)";
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.style.background = "rgba(15, 15, 15, 0.8)";
+            }
+        });
+
+    // 6. WhatsApp Form Logic
+    (function () {
+    'use strict'
+    
+    // --- 1. SHARED CONFIGURATION ---
+    const kitchenPhone = "918160318068"; // Your verified number
+
+    // Helper Function: Opens WhatsApp (Handles Mobile vs Desktop)
+    function openWhatsApp(message) {
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        const baseUrl = isMobile ? `https://api.whatsapp.com/send` : `https://web.whatsapp.com/send`;
+        const url = `${baseUrl}?phone=${kitchenPhone}&text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+
+    // --- 2. MENU QUICK ORDER BUTTONS ---
+    const quickButtons = document.querySelectorAll('.btn-quick-order');
+    quickButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault(); // Stop page from scrolling/jumping
+            
+            // Get the specific item name from the data attribute
+            const itemName = this.getAttribute('data-item');
+            
+            // Create the pre-filled message
+            const text = `Hi RK Cloud Kitchens, I would like to order: *${itemName}*. Please confirm availability.`;
+            
+            openWhatsApp(text);
+        });
+    });
+
+    // --- 3. MAIN CONTACT FORM (Existing Logic) ---
+    const form = document.getElementById('whatsappForm');
+    if (form) {
+        form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+            
+            // Capture Form Values
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const serviceType = document.getElementById('serviceType').value;
+            const orderItems = document.getElementById('orderItems').value;
+
+            // Construct Detailed Message
+            const text = `*New Order Inquiry - RK Cloud Kitchens*\n\n` +
+                         `*Name:* ${name}\n` +
+                         `*Phone:* ${phone}\n` +
+                         `*Service:* ${serviceType}\n` +
+                         `*Order:* ${orderItems}`;
+            
+            // Send
+            openWhatsApp(text);
+            
+            // Reset Form
+            form.reset();
+            form.classList.remove('was-validated');
+        }, false);
+    }
+})();
+
+document.getElementById("year").textContent=new Date().getFullYear();
+    </script>
+</body>
+</html>
